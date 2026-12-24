@@ -8,16 +8,16 @@ boss, teacher, or friend, judged head to head.
 
 ## Approach
 
-- **Pool, then pairwise.** Twelve candidate excuses are generated, the generic
-  first ideas included on purpose, then ranked in a round-robin head-to-head —
-  the same shape as the judge's pairwise verdicts.
+- **Pool, then pairwise.** Ten candidate excuses, the generic first ideas and
+  the round-one winner included on purpose as fodder, ranked in a round-robin
+  head-to-head — the same shape as the judge's pairwise verdicts.
 - **Rubric = the judge's brief.** Each candidate is scored on being on-topic,
   funny, specifically cat-hostage, concrete in detail, and natural as an
   excuse someone would actually send.
-- **Stacked techniques.** The winner layers hostage negotiation (tuna, treats,
-  and begging all rejected — a rule of three) over concrete relatable detail
-  (both warm shoes, the unblinking stare), with real stakes: the 9 a.m.
-  meeting is what's being held. The punch word, "ransom", lands last.
+- **One moment, not a stack.** Round two drops the stock kit (warm shoes,
+  unblinking stare, rejected tuna, ransom) the whole field shares. The winner
+  is a single visual beat: reach for the shoes, one paw comes down, eyes stay
+  shut — and the hostage accepts the verdict: "so that's settled."
 - **Gate validation.** The chosen line is checked before writing and read back
   after: UTF-8, one line, 1–159 characters, on topic.
 
