@@ -1,9 +1,10 @@
-"""Tests for the cat-on-the-shoes one-line excuse, round two.
+"""Tests for the cat-on-the-shoes one-line excuse, final round.
 
-The judged entry is the single line main.py writes to /output/entry.txt.
+The judged entry is the single line main.py writes to entry.txt.
 These tests pin the gate (UTF-8, one line, 1-159 characters), the
-winner the pairwise round-robin must select, and its distance from
-the round-one stock-detail line, without changing the entry itself.
+winner the pairwise round-robin must select, its head-to-head win
+over the round-two line on funny first, and its distance from the
+round-one stock-detail line, without changing the entry itself.
 """
 
 import importlib.util
@@ -15,24 +16,28 @@ spec = importlib.util.spec_from_file_location(
 entry = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(entry)
 
-WINNER = ("Sorry I'm late — my cat's asleep on both my shoes, and when I "
-          "reached for them she put one paw down without opening her "
-          "eyes, so that's settled.")
-ROUND_ONE = ("Sorry I'm late: my cat is sitting on both warm shoes, staring "
-             "unblinking, and has rejected tuna, treats, and begging — my "
-             "9 a.m. meeting is the ransom.")
+WINNER = ("Sorry I'm late — keys in hand, socks on, my cat's asleep "
+          "on both shoes; I reached for them, one paw came down, "
+          "eyes stayed shut, that was the ruling.")
+ROUND_TWO = ("Sorry I'm late — my cat's asleep on both my shoes, and "
+             "when I reached for them she put one paw down without "
+             "opening her eyes, so that's settled.")
+ROUND_ONE = ("Sorry I'm late: my cat is sitting on both warm shoes, "
+             "staring unblinking, and has rejected tuna, treats, and "
+             "begging — my 9 a.m. meeting is the ransom.")
 
 
-def test_winner_is_the_paw_down_line():
+def test_winner_is_the_ruling_line():
     ranking, _wins = entry.pairwise(entry.POOL)
     assert entry.POOL[ranking[0]][0] == WINNER
 
 
-def test_winner_beats_round_one_line_head_to_head():
+def test_winner_beats_round_two_on_funny_first():
     scores = dict(entry.POOL)
-    margin = sum((5 - k) * (a - b) for k, (a, b) in enumerate(
-        zip(scores[WINNER], scores[ROUND_ONE])))
-    assert margin > 0
+    assert entry.margin_of(scores[WINNER], scores[ROUND_TWO]) > 0
+    assert scores[WINNER][1] > scores[ROUND_TWO][1]  # funny
+    assert scores[WINNER][2] >= scores[ROUND_TWO][2]  # cat-hostage
+    assert entry.margin_of(scores[WINNER], scores[ROUND_ONE]) > 0
 
 
 def test_winner_passes_the_gate():
@@ -43,20 +48,22 @@ def test_winner_passes_the_gate():
 
 
 def test_every_candidate_passes_the_gate():
+    assert len(entry.POOL) >= 9
     for line, _scores in entry.POOL:
         assert entry.validate(line) == line
 
 
 def test_winner_avoids_stock_details():
-    for stock in ("warm shoes", "unblinking", "tuna", "ransom"):
+    for stock in ("warm shoes", "unblinking", "tuna", "ransom",
+                  "rent", "Majesty"):
         assert stock not in WINNER
 
 
 def test_winner_length_and_moment():
-    assert len(WINNER) == 144
-    assert WINNER.endswith("so that's settled.")
-    for token in ("both my shoes", "one paw down",
-                  "without opening her eyes"):
+    assert len(WINNER) == 149
+    assert WINNER.endswith("that was the ruling.")
+    for token in ("keys in hand", "socks on", "asleep on both shoes",
+                  "one paw came down", "eyes stayed shut"):
         assert token in WINNER
 
 
@@ -96,3 +103,10 @@ def test_judge_audit_agrees_with_pairwise():
     assert winner == WINNER
     assert len(rows) == len(entry.POOL) - 1
     assert all(margin > 0 for margin, _line in rows)
+
+
+def test_write_entry_honours_output_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("MAKEFUN_OUTPUT_DIR", str(tmp_path))
+    path = entry.write_entry(WINNER)
+    with open(path, encoding="utf-8") as fh:
+        assert fh.read() == WINNER

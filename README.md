@@ -8,16 +8,17 @@ boss, teacher, or friend, judged head to head.
 
 ## Approach
 
-- **Pool, then pairwise.** Ten candidate excuses, the generic first ideas and
-  the round-one winner included on purpose as fodder, ranked in a round-robin
-  head-to-head — the same shape as the judge's pairwise verdicts.
+- **Pool, then pairwise.** Eleven candidate excuses, the generic first idea
+  and both earlier rounds' winners included on purpose as fodder, ranked in
+  a round-robin head-to-head — the same shape as the judge's verdicts.
 - **Rubric = the judge's brief.** Each candidate is scored on being on-topic,
   funny, specifically cat-hostage, concrete in detail, and natural as an
   excuse someone would actually send.
-- **One moment, not a stack.** Round two drops the stock kit (warm shoes,
-  unblinking stare, rejected tuna, ransom) the whole field shares. The winner
-  is a single visual beat: reach for the shoes, one paw comes down, eyes stay
-  shut — and the hostage accepts the verdict: "so that's settled."
+- **One moment, sharpened.** Round one's stock stack (warm shoes, unblinking
+  stare, rejected tuna, ransom) sank; round two's single visual beat — reach
+  for the shoes, one paw down, eyes shut — climbed. The final keeps that
+  moment, adds the readiness contrast (keys in hand, socks on), and turns
+  the soft close into a deadpan verdict: "that was the ruling."
 - **Gate validation.** The chosen line is checked before writing and read back
   after: UTF-8, one line, 1–159 characters, on topic.
 

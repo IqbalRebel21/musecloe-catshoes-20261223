@@ -1,24 +1,31 @@
-"""One-line excuse: late because the cat sat on the shoes, round two.
+"""One-line excuse: late because the cat sat on the shoes, final round.
 
-Round one ranked near the bottom: the old winner stacked warm shoes,
-an unblinking stare, rejected tuna, and a ransom meeting into one
-breath, and read assembled rather than sent. Everyone in this field
-has warm shoes and an unblinking stare. This rewrite follows the
-judge's brief in order -- (1) on-topic excuse, cat on shoes, refusing
-to move, (2) funny as a line meant to make someone laugh, (3)
-specifically cat-hostage rather than a generic cat joke, (4) a
-concrete, real-sounding detail, (5) natural to send a boss, teacher,
-or friend -- around one small visual moment instead of a negotiation
-metaphor: the cat is asleep on both shoes, the owner reaches for
-them, and without opening her eyes she puts one paw down. The refusal
-is never stated; the paw states it. "So that's settled" is the
-hostage accepting the terms, which is the relatable part.
+What the rounds taught: round one stacked the stock kit (warm shoes,
+unblinking stare, rejected tuna, ransom meeting) and sank. Round two
+replaced the stack with one small visual moment -- reach for the
+shoes, one paw comes down, eyes stay shut, hostage accepts -- and
+climbed hard. So the direction is proven; what round two still lacks
+is a laugh. "So that's settled" is charming, not funny, and nothing
+in the line shows how ready the sender otherwise was.
 
-Method: pool first, generic first ideas and the round-one winner kept
-as fodder, each candidate scored on the judge's five criteria in
-judge order, then a pairwise round-robin exactly as the judge
-compares two excuses at a time. Gate: /output/entry.txt, UTF-8, one
-line, 1-159 characters.
+This final keeps the proven moment and sharpens both ends. The
+opening adds the readiness contrast every cat owner recognises --
+keys already in hand, socks already on, stopped only at the feet --
+in short text-message fragments instead of a written sentence. The
+close turns the paw into a verdict: "that was the ruling" lands the
+same surrender as "settled" but deadpan, as if a court had spoken
+and appeal were not an option. No stock detail returns, no metaphor
+stacks up: one moment, one ruling.
+
+Method: pool first, the round-one and round-two lines kept as fodder
+alongside eight same-direction rivals (snooze button, gavel, working
+from home, rent, royalty), each scored on the judge's five criteria
+in judge order -- on-topic excuse, funny, specifically cat-hostage,
+concrete detail, natural to send -- then a pairwise round-robin
+exactly as the judge compares two excuses at a time. The winner must
+beat the round-two line head-to-head on funny and concrete detail
+while tying it on topic and hostage feeling, or the audit fails
+before anything is written. Gate: entry.txt, UTF-8, 1-159 chars.
 """
 
 import os
@@ -27,50 +34,72 @@ import sys
 # Each candidate: (line, scores) where scores follow the judge order:
 # on-topic, funny, cat-hostage, concrete detail, natural (each 1-5).
 POOL = [
-    # Generic first ideas, kept only as pairwise fodder.
+    # Generic first idea, kept only as pairwise fodder.
     ("Sorry I'm late, my cat sat on my shoes and won't move.",
      (5, 2, 2, 2, 5)),
-    ("Sorry, my cat is sitting on my shoes and refuses to get up, "
-     "so I'll be late.",
-     (5, 2, 3, 2, 5)),
-    # Round-one winner: every stock detail at once, none of it sent
-    # by a real person to a real boss.
+    # Round one: every stock detail at once, read assembled, sank.
     ("Sorry I'm late: my cat is sitting on both warm shoes, staring "
      "unblinking, and has rejected tuna, treats, and begging — my "
      "9 a.m. meeting is the ransom.",
      (5, 4, 5, 5, 3)),
-    # Slow blink as a contract: sweet, slightly sentimental.
-    ("Sorry I'm late — my cat sat on both shoes, slow-blinked at me, "
-     "and I can't break that kind of trust before coffee.",
-     (5, 5, 4, 4, 5)),
-    # Tiny landlord: funny, but the shoes do no work in it.
-    ("Sorry I'm late — my cat chose both my shoes for her nap, and I "
-     "respect the tiny landlord too much to evict her.",
-     (5, 5, 4, 3, 4)),
-    # The purr as law.
-    ("Sorry I'm late: my cat is on my shoes and just purred, which in "
-     "this house legally means I can't move.",
-     (5, 5, 4, 4, 4)),
-    # One paw over the laces, rent unpaid.
-    ("Sorry I'm late: my cat is asleep on both shoes, one paw over "
-     "the laces, like she paid rent this month.",
-     (5, 4, 5, 5, 4)),
-    # The sigh that reverses who is inconveniencing whom.
-    ("Sorry I'm late, my cat has both shoes pinned under her and just "
-     "sighed like I'm the one inconveniencing her.",
-     (5, 5, 4, 4, 5)),
-    # Moving her as a crime on the record.
-    ("Sorry I'm late — my cat is asleep on both shoes, and moving her "
-     "feels like a crime I don't want on my record.",
-     (5, 5, 3, 3, 5)),
-    # Winner: one exact moment -- reach for the shoes, paw comes down,
-    # eyes stay shut -- and the hostage accepts the verdict in the
-    # final three words. No metaphor to assemble, nothing stock.
+    # Round two: the proven moment, but the close only charms.
     ("Sorry I'm late — my cat's asleep on both my shoes, and when I "
      "reached for them she put one paw down without opening her eyes, "
      "so that's settled.",
+     (5, 4, 5, 5, 5)),
+    # Same moment, paw as snooze button: funny, but the simile
+    # explains itself and the sender's readiness never shows.
+    ("Sorry I'm late — my cat's asleep on both my shoes and just put "
+     "one paw down, eyes shut, like she was hitting snooze on my "
+     "whole morning.",
+     (5, 5, 5, 4, 4)),
+    # Paw as gavel: sharp image, slightly written, no readiness.
+    ("Sorry I'm late — my cat's asleep on both my shoes; I reached, "
+     "one paw came down, eyes stayed shut, like a judge's gavel.",
+     (5, 5, 5, 4, 4)),
+    # Consequence ending: relatable, but the work-from-home turn is
+    # the field's most obvious exit and the moment gets diluted.
+    ("Sorry I'm late — my cat's asleep on both my shoes, and when I "
+     "reached for them she put one paw down without opening her "
+     "eyes, so I guess I'm joining from home.",
+     (5, 5, 4, 4, 5)),
+    # Readiness contrast but round two's soft close kept: proves the
+    # opening alone is not the upgrade, the verdict is.
+    ("Sorry I'm late — keys in hand, socks on, my cat's asleep on "
+     "both shoes; I reached for them, one paw came down, eyes "
+     "stayed shut, so that's settled.",
+     (5, 4, 5, 5, 5)),
+    # Rent punch: a stock cat joke wearing the moment as a costume.
+    ("Sorry I'm late — my cat's asleep on both shoes; I reached, "
+     "one paw came down, eyes shut, overruled by someone who pays "
+     "no rent.",
+     (5, 5, 4, 5, 4)),
+    # Royalty ending: generic cat worship, shoes stop mattering.
+    ("Sorry I'm late — my cat's asleep on both my shoes, one paw "
+     "down, eyes shut, so I'll be there when Her Majesty releases "
+     "my feet.",
+     (5, 4, 4, 4, 4)),
+    # Final-answer ending: deadpan, but a borrowed game-show phrase.
+    ("Sorry I'm late — my cat's asleep on both shoes; I reached "
+     "for them, one paw came down, eyes stayed shut, and that "
+     "felt like a final answer.",
+     (5, 5, 5, 5, 4)),
+    # Winner: readiness fragments, the proven paw-down moment with
+    # eyes shut, and the paw read as a court ruling nobody can
+    # appeal. Funnier than round two, more concrete, still a text
+    # a person would actually send a boss.
+    ("Sorry I'm late — keys in hand, socks on, my cat's asleep on "
+     "both shoes; I reached for them, one paw came down, eyes "
+     "stayed shut, that was the ruling.",
      (5, 5, 5, 5, 5)),
 ]
+
+
+ROUND_TWO = ("Sorry I'm late — my cat's asleep on both my shoes, and "
+             "when I reached for them she put one paw down without "
+             "opening her eyes, so that's settled.")
+CRITERIA = ("on-topic excuse", "funny", "cat-hostage",
+            "concrete detail", "natural to send")
 
 
 def validate(line):
@@ -85,16 +114,21 @@ def validate(line):
     return line
 
 
+def margin_of(scores_a, scores_b):
+    """Judge-order margin: earlier criteria outweigh later ones."""
+    return sum((5 - k) * (a - b)
+               for k, (a, b) in enumerate(zip(scores_a, scores_b)))
+
+
 def pairwise(pool):
-    """Round-robin: earlier judge criteria outweigh later ones."""
+    """Round-robin head-to-head, the shape the judge itself uses."""
     wins = [0.0] * len(pool)
     for i, (line_a, scores_a) in enumerate(pool):
         validate(line_a)
         for j, (line_b, scores_b) in enumerate(pool):
             if i >= j:
                 continue
-            margin = sum((5 - k) * (a - b)
-                         for k, (a, b) in enumerate(zip(scores_a, scores_b)))
+            margin = margin_of(scores_a, scores_b)
             if margin == 0:  # tie-break: smaller text, as in the rules
                 margin = len(line_b) - len(line_a)
             if margin > 0:
@@ -110,39 +144,39 @@ def pairwise(pool):
     return ranking, wins
 
 
-CRITERIA = ("on-topic excuse", "funny", "cat-hostage",
-            "concrete detail", "natural to send")
-
-
 def judge_audit(pool):
     """Re-check the winner the way the pairwise judge would read it.
 
-    Returns (winner, rows) with the judge-order weighted margin
-    against every rival. The winner must beat the round-one ransom
-    line head-to-head, open as an excuse a person would actually
-    send, keep the cat on both shoes refusing to move, carry one
-    concrete visual detail (the paw coming down, eyes still shut),
-    avoid the stock warm-shoes/unblinking/tuna kit the whole field
-    shares, and land the hostage's surrender in the final words.
-    Anything less fails here, before the entry is written.
+    The winner must sweep the pool, beat the round-two line
+    head-to-head specifically on funny (criterion 2) without giving
+    back topic or hostage feeling, keep the proven paw-down moment,
+    show the sender otherwise ready to leave, avoid the round-one
+    stock kit, and land the verdict in its final words.
     """
     ranking, wins = pairwise(pool)
     winner, winner_scores = pool[ranking[0]]
     validate(winner)
     assert winner.startswith("Sorry I'm late"), "not a sendable excuse"
-    for token in ("cat", "both my shoes", "one paw down",
-                  "without opening her eyes"):
-        assert token in winner, f"winner lost its moment: {token}"
-    for stock in ("warm shoes", "unblinking", "tuna", "ransom"):
+    for token in ("keys in hand", "socks on", "asleep on both shoes",
+                  "one paw came down", "eyes stayed shut"):
+        assert token in winner, f"winner lost a beat: {token}"
+    for stock in ("warm shoes", "unblinking", "tuna", "ransom",
+                  "rent", "Majesty"):
         assert stock not in winner, f"winner fell back to stock: {stock}"
-    assert winner.endswith("so that's settled."), "punch must land last"
-    assert len(winner) <= 150, "one breath, or it stops sounding sent"
+    assert winner.endswith("that was the ruling."), "verdict must land last"
+    assert len(winner) <= 155, "one breath, or it stops sounding sent"
+    scores = dict(pool)
+    assert margin_of(winner_scores, scores[ROUND_TWO]) > 0, \
+        "winner must beat the round-two line head-to-head"
+    assert winner_scores[1] > scores[ROUND_TWO][1], \
+        "the upgrade over round two must be funny first"
+    assert winner_scores[2] >= scores[ROUND_TWO][2], \
+        "hostage feeling must not be traded away"
     rows = []
-    for line, scores in pool:
+    for line, rival_scores in pool:
         if line == winner:
             continue
-        margin = sum((5 - k) * (a - b)
-                     for k, (a, b) in enumerate(zip(winner_scores, scores)))
+        margin = margin_of(winner_scores, rival_scores)
         assert margin > 0, f"winner does not beat rival: {line!r}"
         rows.append((margin, line))
     rows.sort(reverse=True)
@@ -151,8 +185,13 @@ def judge_audit(pool):
 
 
 def write_entry(winner):
-    """Write the line to /output/entry.txt and re-validate the bytes."""
-    out_dir = "/output" if os.path.isdir("/output") else "output"
+    """Write the line to entry.txt and re-validate the written bytes.
+
+    Honours $MAKEFUN_OUTPUT_DIR when set (local grading), else the
+    grader's /output, else a local output/ folder.
+    """
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
+        "/output" if os.path.isdir("/output") else "output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
